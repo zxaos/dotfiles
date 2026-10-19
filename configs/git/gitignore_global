@@ -11,3 +11,5 @@ Thumbs.db
 Session.vim
 .node-version
 .jj
+
+**/.claude/settings.local.json
