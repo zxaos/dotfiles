@@ -13,6 +13,10 @@ symlinks+=("../../.dotfiles/configs/git/gitignore_global .config/git/ignore")
 dirs+=(".config/ghostty")
 symlinks+=("../../.dotfiles/configs/ghostty/config .config/ghostty/config")
 
+# rex
+dirs+=(".config/rex")
+symlinks+=("../../.dotfiles/configs/rex/init.lua .config/rex/init.lua")
+
 # starship
 # NB This should only have one .. because it's relative to the .config path and there's no starship subdir
 symlinks+=("../.dotfiles/configs/starship/starship.toml .config/starship.toml")

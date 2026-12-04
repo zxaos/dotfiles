@@ -15,8 +15,8 @@ else
   echo "WARNING: no homebrew paths added!"
 fi
 
-## local bin, e.g. herdr, sprites
-path=("$HOME/.local/bin" $path)
+## local bin, if needed
+# path=("$HOME/.local/bin" $path)
 
 ## rust
 # (NB: we must _not_ quote path here or else the expansion doesn't work properly)

@@ -2,7 +2,7 @@ spritemount() {
 	local sprite_name="$1"
 	local mount_point="/Volumes/sprite-$1"
 	sshfs -o reconnect,ServerAliveInterval=15,ServerAliveCountMax=3 \
-	    -o ProxyCommand="sprite proxy -s %h -W 22" "sprite@$sprite_name:" \
+	    -o ProxyCommand="fly sprite proxy -s %h -W :22" "sprite@$sprite_name:" \
 	    "$mount_point"
 	cd "$mount_point" || return 1
 }
@@ -18,7 +18,7 @@ spritemount_fskit() {
 	# (-f) as a disowned job instead, logging to a file, and wait for the mount.
 	local log="${TMPDIR:-/tmp}/spritemount-$sprite_name.log"
 	sshfs -f -o reconnect,ServerAliveInterval=15,ServerAliveCountMax=3,backend=fskit \
-	    -o ProxyCommand="sprite proxy -s %h -W 22" "sprite@$sprite_name:" \
+	    -o ProxyCommand="fly sprite proxy -s %h -W :22" "sprite@$sprite_name:" \
 	    "$mount_point" >"$log" 2>&1 &!
 	local pid=$! i
 	for i in {1..60}; do
@@ -39,7 +39,7 @@ spritemount_fskit() {
 # Copy a local directory to a sprite, keeping symlinks as symlinks:
 #   spritepush [-s name] <dir> [remote-parent]
 # <dir> lands at ~/<dir name> (or <remote-parent>/<dir name>) on the sprite.
-# Without -s, uses the sprite active in this directory (`sprite use`).
+# Without -s, uses the sprite active in this directory (`fly sprite use`).
 # Flags are kept to what macOS's openrsync (/usr/bin/rsync) supports, so this
 # works with either it or a Homebrew rsync 3.x.
 spritepush() {
@@ -47,13 +47,13 @@ spritepush() {
 	if [[ "$1" == -s ]]; then
 		sprite_name="$2"; shift 2
 	else
-		sprite_name="$(sprite info | awk '/^Name:/ {print $2}')"
+		sprite_name="$(fly sprite info | awk '/^Name:/ {print $2}')"
 		[[ -n "$sprite_name" ]] || return 1
 	fi
 	# Drop any trailing slash so rsync copies the directory, not its contents.
 	local src="${1%/}"
 	rsync -az --progress --exclude=node_modules \
-	    -e 'ssh -o "ProxyCommand=sprite proxy -s %h -W 22"' \
+	    -e 'ssh -o "ProxyCommand=fly sprite proxy -s %h -W :22"' \
 	    "$src" "sprite@$sprite_name:${2:-}" || return
 	if [[ -n "$(find "$src" -name node_modules -type d -prune -print -quit)" ]]; then
 		print -u2 "spritepush: skipped node_modules; run npm install on the sprite"
