@@ -4,7 +4,7 @@
 brew "mas"
 
 # Browsers
-cask "arc" ## This fails if arc is already installed.
+cask "zen"
 mas "1Password for Safari", id: 1569813296
 
 # CLI
@@ -14,6 +14,7 @@ brew "fd" # Find replacement
 brew "fzf"
 brew "ripgrep"
 cask "ghostty"
+cask "rex-app"
 brew "starship"
 
 # Communications
