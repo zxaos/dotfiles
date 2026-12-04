@@ -1,4 +1,5 @@
 if [[ $ZDOTDEBUG ]]; then
+  # shellcheck disable=SC2296
   echo "sourcing ${(%):-%N}"
 fi
 
