@@ -17,6 +17,10 @@ symlinks+=("../../.dotfiles/configs/ghostty/config .config/ghostty/config")
 dirs+=(".config/rex")
 symlinks+=("../../.dotfiles/configs/rex/init.lua .config/rex/init.lua")
 
+# ssh
+dirs+=(".ssh")
+symlinks+=("../.dotfiles/configs/ssh/config .ssh/config")
+
 # starship
 # NB This should only have one .. because it's relative to the .config path and there's no starship subdir
 symlinks+=("../.dotfiles/configs/starship/starship.toml .config/starship.toml")
