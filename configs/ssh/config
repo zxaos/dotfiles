@@ -2,6 +2,9 @@
 # This only works if it's at the top of ssh_config (before any Host blocks).
 # This won't be added again if you remove it.
 Include ~/.orbstack/ssh/config
+
+KexAlgorithms ^mlkem768x25519-sha256,sntrup761x25519-sha512
+
 Include ~/.ssh/localconfig
 
 # Fly.io sprites (use flyctl proxy, but sshd will need to be installed first).
@@ -11,9 +14,12 @@ Host *.sprite
 
 Host *
     HashKnownHosts yes
+    UpdateHostKeys yes
     ControlMaster auto
     ControlPath ~/.ssh/sock/%r@%h:%p
     # ControlPath ~/.ssh/sock/%C # For path too long issues, use the hash instead
     ControlPersist yes
-    Match exec "test -z $SSH_TTY"
-        IdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
+
+# Prefer forwarded 1P agent instead of local one when relevant
+Match host * exec "test -z $SSH_TTY"
+  IdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
