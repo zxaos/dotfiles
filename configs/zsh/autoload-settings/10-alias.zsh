@@ -1,5 +1,5 @@
 alias cat=bat
-alias dig="echo 'probably use doggo instead unless you're scripting?'"
+alias dig="echo probably use doggo instead unless you\'re scripting\?"
 alias exa=eza
 alias neovim=$(which nvim)
 alias tf=terraform
