@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+# shellcheck source-path=SCRIPTDIR/.. source-path=setup
+. lib/setupstyle.sh
+load_setupstyle || exit 1
+
+# baseline
 dirs=(".config .cache .local/share .local/state .ssh/sock")
 symlinks=()
 
@@ -28,7 +33,11 @@ symlinks+=("../.dotfiles/configs/starship/starship.toml .config/starship.toml")
 # zed editor
 dirs+=(".config/zed")
 symlinks+=("../../.dotfiles/configs/zed/settings.json .config/zed/settings.json")
-symlinks+=("../../.dotfiles/configs/zed/keymap.json .config/zed/keymap.json")
+if [[ "$setupstyle" == *laptop* ]]; then
+    symlinks+=("../../.dotfiles/configs/zed/keymap-qwerty.json .config/zed/keymap.json")
+else
+    symlinks+=("../../.dotfiles/configs/zed/keymap-workman.json .config/zed/keymap.json")
+fi
 
 # zsh
 dirs+=(".config/zsh" ".local/share")
