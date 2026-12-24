@@ -1,6 +1,8 @@
-# Added by OrbStack: 'orb' SSH host for Linux machines
+# Rex terminal:  swaps TERM=xterm-rex for xterm-256color on hosts without rex's terminfo
+Include "~/.config/rex/ssh_config"
+
+# OrbStack: 'orb' SSH host for Linux machines
 # This only works if it's at the top of ssh_config (before any Host blocks).
-# This won't be added again if you remove it.
 Include ~/.orbstack/ssh/config
 
 KexAlgorithms ^mlkem768x25519-sha256,sntrup761x25519-sha512
